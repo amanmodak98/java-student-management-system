@@ -1,0 +1,11 @@
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/StudentManagementApplication.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/controller/StudentController.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/controller/HomeController.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/model/Mark.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/model/Student.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/service/StudentService.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/repository/StudentRepository.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/controller/MarkController.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/controller/LogoutController.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/controller/ReportController.java
+/Users/amankumarmodak/Projects/codec-technologies/project3/src/main/java/com/codec/studentmanagement/repository/MarkRepository.java

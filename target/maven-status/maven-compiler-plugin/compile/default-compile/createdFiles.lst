@@ -1,0 +1,11 @@
+com/codec/studentmanagement/repository/MarkRepository.class
+com/codec/studentmanagement/controller/ReportController.class
+com/codec/studentmanagement/controller/LogoutController.class
+com/codec/studentmanagement/controller/MarkController.class
+com/codec/studentmanagement/model/Student.class
+com/codec/studentmanagement/repository/StudentRepository.class
+com/codec/studentmanagement/StudentManagementApplication.class
+com/codec/studentmanagement/controller/HomeController.class
+com/codec/studentmanagement/model/Mark.class
+com/codec/studentmanagement/service/StudentService.class
+com/codec/studentmanagement/controller/StudentController.class

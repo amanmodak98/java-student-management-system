@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="card">
+        <div class="card-header">
+            <h2 th:text="'Marks · ' + ${student.firstName} + ' ' + ${student.lastName}"></h2>
+            <div class="toolbar">
+                <a class="btn" th:href="@{/students}">Back</a>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <thead>
+                <tr><th>Subject</th><th>Score</th><th style="width:120px;">Actions</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="m : ${marks}">
+                    <td th:text="${m.subject}"></td>
+                    <td th:text="${m.score}"></td>
+                    <td>
+                        <form th:action="@{'/marks/' + ${m.id} + '/delete'}" method="post" onsubmit="return confirm('Delete this mark?');" style="display:inline;">
+                            <input type="hidden" name="studentId" th:value="${student.id}" />
+                            <button class="btn danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h3 class="mt-4">Add Mark</h3>
+            <form th:action="@{'/marks/student/' + ${student.id}}" method="post">
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label>Subject</label>
+                        <input type="text" name="subject" th:value="${newMark.subject}" required />
+                    </div>
+                    <div class="form-row">
+                        <label>Score</label>
+                        <input type="number" min="0" max="100" name="score" step="0.01" th:value="${newMark.score}" required />
+                    </div>
+                </div>
+                <div class="toolbar mt-3">
+                    <button class="btn primary" type="submit">Add</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</html>

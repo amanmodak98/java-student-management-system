@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="card">
+        <div class="card-header">
+            <h2>Reports</h2>
+        </div>
+        <div class="card-body">
+            <div class="toolbar">
+                <a class="btn primary" th:href="@{/students/report.csv}">Download CSV</a>
+            </div>
+            <div class="row g-3 mt-3">
+                <div class="col-12 col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="m-0">Average by Course (Bar)</h3></div>
+                        <div class="card-body">
+                            <div id="skeleton-bar" style="height:300px; background: rgba(255,255,255,0.04); border-radius: 12px; animation: pulse 1.2s infinite;" ></div>
+                            <canvas id="chart-bar" style="display:none;" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="card">
+                        <div class="card-header"><h3 class="m-0">Average by Course (Line)</h3></div>
+                        <div class="card-body">
+                            <div id="skeleton-line" style="height:300px; background: rgba(255,255,255,0.04); border-radius: 12px; animation: pulse 1.2s infinite;" ></div>
+                            <canvas id="chart-line" style="display:none;" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <style>@keyframes pulse { 0%{opacity:.5} 50%{opacity:.9} 100%{opacity:.5} }</style>
+            <script>
+                fetch('/reports/performance.json').then(r=>r.json()).then(data=>{
+                    const labels = Object.keys(data);
+                    const avgs = labels.map(k => {
+                        const s = data[k];
+                        return s && s.average ? s.average : (s && s.count ? (s.sum / s.count) : 0);
+                    });
+                    const bar = document.getElementById('chart-bar');
+                    const line = document.getElementById('chart-line');
+                    document.getElementById('skeleton-bar').style.display='none';
+                    document.getElementById('skeleton-line').style.display='none';
+                    bar.style.display='block';
+                    line.style.display='block';
+                    renderBar(bar, labels, avgs);
+                    renderLine(line, labels, avgs);
+                });
+            </script>
+        </div>
+    </div>
+</section>
+</html>

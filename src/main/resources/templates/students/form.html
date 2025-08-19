@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<section>
+    <div class="card">
+        <div class="card-header">
+            <h2 th:text="${student.id} != null ? 'Edit Student' : 'New Student'"></h2>
+        </div>
+        <div class="card-body">
+                <div th:if="${toastSuccess}" th:attr="data-toast-success=${toastSuccess}"></div>
+                <form th:action="${student.id} != null ? @{'/students/' + ${student.id}} : @{/students}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                                        <div class="form-floating">
+                                   <input class="form-control" id="firstName" placeholder="First Name" name="firstName" th:value="${student.firstName}" required th:classappend="${#fields.hasErrors('firstName')}? ' is-invalid'" />
+                                <label for="firstName">First Name</label>
+                                   <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                                        <div class="form-floating">
+                                   <input class="form-control" id="lastName" placeholder="Last Name" name="lastName" th:value="${student.lastName}" required th:classappend="${#fields.hasErrors('lastName')}? ' is-invalid'" />
+                                <label for="lastName">Last Name</label>
+                                   <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                                        <div class="form-floating">
+                                   <input class="form-control" id="email" type="email" placeholder="Email" name="email" th:value="${student.email}" required th:classappend="${#fields.hasErrors('email')}? ' is-invalid'" />
+                                <label for="email">Email</label>
+                                   <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input class="form-control" id="dob" type="date" placeholder="Date of Birth" name="dateOfBirth" th:value="${student.dateOfBirth}" />
+                                <label for="dob">Date of Birth</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                                        <div class="form-floating">
+                                   <input class="form-control" id="roll" placeholder="Roll Number" name="rollNumber" th:value="${student.rollNumber}" th:classappend="${#fields.hasErrors('rollNumber')}? ' is-invalid'" />
+                                <label for="roll">Roll Number</label>
+                                   <div class="invalid-feedback" th:if="${#fields.hasErrors('rollNumber')}" th:errors="*{rollNumber}"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                                        <div class="form-floating">
+                                   <input class="form-control" id="course" placeholder="Course" name="course" th:value="${student.course}" th:classappend="${#fields.hasErrors('course')}? ' is-invalid'" />
+                                <label for="course">Course</label>
+                                   <div class="invalid-feedback" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="toolbar mt-4">
+                        <button class="btn primary" type="submit">Save</button>
+                        <a class="btn" th:href="@{/students}">Cancel</a>
+                    </div>
+                </form>
+        </div>
+    </div>
+</section>
+</html>
